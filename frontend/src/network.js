@@ -36,7 +36,7 @@ export function renderNetwork(svgElement, data) {
     .attr('fill-opacity', 0.7);
 
   nodes.append('title')
-    .text(d => d.id);
+    .text(d => `${d.display_name || 'Paper title unavailable'}\n${d.id}`);
 
   const simulation = d3.forceSimulation(data.nodes)
     .force('link', d3.forceLink(data.links)
